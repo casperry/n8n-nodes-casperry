@@ -1,0 +1,52 @@
+{
+  "name": "n8n-nodes-casperry",
+  "version": "0.1.1",
+  "description": "n8n community nodes for Casperry — create tasks, requests and incidents, and trigger workflows from signed Casperry webhooks",
+  "keywords": [
+    "n8n-community-node-package",
+    "casperry",
+    "project-management",
+    "tasks",
+    "automation"
+  ],
+  "license": "MIT",
+  "homepage": "https://casperry.com",
+  "author": {
+    "name": "Casperry"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/casperry/n8n-nodes-casperry.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@10.9.3",
+  "main": "index.js",
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/CasperryApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Casperry/Casperry.node.js",
+      "dist/nodes/CasperryTrigger/CasperryTrigger.node.js"
+    ]
+  },
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "n8n-workflow": "^3.5.2",
+    "typescript": "^5.6.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

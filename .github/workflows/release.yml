@@ -1,0 +1,36 @@
+# Publishes to npm with a provenance statement, as n8n's verified
+# community node submission requires (GitHub Actions + provenance).
+#
+# Auth is npm "trusted publishing" (OIDC) — no npm token stored in
+# GitHub. One-time setup on npmjs.com: package Settings → Trusted
+# Publisher → GitHub Actions, repository casperry/n8n-nodes-casperry,
+# workflow file release.yml.
+#
+# Release flow: bump "version" in package.json, push, then run this
+# workflow (Actions → Release to npm → Run workflow) or push a v* tag.
+name: Release to npm
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  id-token: write # OIDC token for npm trusted publishing + provenance
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # OIDC trusted publishing needs npm >= 11.5; Node 22 bundles 10.x.
+      - run: npm install -g npm@latest
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm publish --provenance
