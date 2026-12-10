@@ -34,7 +34,7 @@ export class CasperryTrigger implements INodeType {
       "Starts a workflow when something happens in Casperry (HMAC-verified webhook)",
     defaults: { name: "Casperry Trigger" },
     inputs: [],
-    outputs: [NodeConnectionTypes.Main],
+    outputs: ['main'],
     credentials: [{ name: "casperryApi", required: true }],
     webhooks: [
       {

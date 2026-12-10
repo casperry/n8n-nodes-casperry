@@ -10,7 +10,7 @@ export class CasperryApi implements ICredentialType {
 
   displayName = "Casperry API";
 
-  documentationUrl = "https://github.com/georgecirdei/casperry";
+  documentationUrl = "https://github.com/casperry/n8n-nodes-casperry#readme";
 
   properties: INodeProperties[] = [
     {

@@ -36,8 +36,8 @@ export class Casperry implements INodeType {
     subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
     description: "Create and update work items in Casperry",
     defaults: { name: "Casperry" },
-    inputs: [NodeConnectionTypes.Main],
-    outputs: [NodeConnectionTypes.Main],
+    inputs: ['main'],
+    outputs: ['main'],
     credentials: [{ name: "casperryApi", required: true }],
     properties: [
       {
@@ -46,10 +46,10 @@ export class Casperry implements INodeType {
         type: "options",
         noDataExpression: true,
         options: [
-          { name: "Task", value: "task" },
-          { name: "Request", value: "request" },
           { name: "Event (Incident)", value: "event" },
           { name: "Project", value: "project" },
+          { name: "Request", value: "request" },
+          { name: "Task", value: "task" },
           { name: "Workspace", value: "workspace" },
         ],
         default: "task",
@@ -233,7 +233,7 @@ export class Casperry implements INodeType {
         displayOptions: { show: { resource: ["task"], operation: ["update"] } },
         default: "",
         required: true,
-        description: "UUID of the task (the id field, not the WEB-12 key)",
+        description: 'UUID of the task (the ID field, not the WEB-12 key)',
       },
       {
         displayName: "Update Fields",
@@ -393,8 +393,7 @@ export class Casperry implements INodeType {
             type: "options",
             typeOptions: { loadOptionsMethod: "getProjects" },
             default: "",
-            description:
-              'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+            description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
           },
           {
             displayName: "Search",
