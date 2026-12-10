@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-casperry",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "n8n community nodes for Casperry — create tasks, requests and incidents, and trigger workflows from signed Casperry webhooks",
   "keywords": [
     "n8n-community-node-package",
@@ -12,7 +12,8 @@
   "license": "MIT",
   "homepage": "https://casperry.com",
   "author": {
-    "name": "Casperry"
+    "name": "Casperry",
+    "email": "automation@casperry.com"
   },
   "repository": {
     "type": "git",
