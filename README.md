@@ -57,6 +57,17 @@ shown in the trigger's Events dropdown. Deliveries whose HMAC
 signature does not verify are rejected with 401 and never reach your
 workflow.
 
+## Example workflows
+
+Ready-to-import JSON lives in [`examples/`](./examples):
+
+- [`weekly-digest.json`](./examples/weekly-digest.json) — every Friday
+  at 16:00, fetch done + in-progress tasks, group them by project into
+  an HTML digest, and email it to the team. Import it via
+  **Workflows → Import from file**, then pick your Casperry API
+  credential on the two Casperry nodes and set real addresses on the
+  Send Email node.
+
 ## Limits
 
 API reads are limited to 120/min and writes to 30/min per token.
