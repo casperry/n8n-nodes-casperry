@@ -7,6 +7,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const icons = [
   "nodes/Casperry/casperry.svg",
   "nodes/CasperryTrigger/casperry.svg",
+  "credentials/casperry.svg",
 ];
 for (const icon of icons) {
   const target = join(root, "dist", icon);

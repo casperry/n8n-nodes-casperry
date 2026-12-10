@@ -7,7 +7,11 @@ import type {
   INodeType,
   INodeTypeDescription,
 } from "n8n-workflow";
-import { NodeConnectionTypes, NodeOperationError } from "n8n-workflow";
+import {
+  NodeApiError,
+  NodeConnectionTypes,
+  NodeOperationError,
+} from "n8n-workflow";
 
 import { casperryApiRequest } from "./GenericFunctions";
 
@@ -36,8 +40,9 @@ export class Casperry implements INodeType {
     subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
     description: "Create and update work items in Casperry",
     defaults: { name: "Casperry" },
-    inputs: ['main'],
-    outputs: ['main'],
+    usableAsTool: true,
+    inputs: [NodeConnectionTypes.Main],
+    outputs: [NodeConnectionTypes.Main],
     credentials: [{ name: "casperryApi", required: true }],
     properties: [
       {
@@ -605,7 +610,13 @@ export class Casperry implements INodeType {
           });
           continue;
         }
-        throw error;
+        // NodeApiError from the HTTP helper passes through untouched;
+        // anything else gets wrapped so n8n can render it properly.
+        throw error instanceof NodeApiError
+          ? error
+          : new NodeOperationError(this.getNode(), error as Error, {
+              itemIndex: i,
+            });
       }
     }
 

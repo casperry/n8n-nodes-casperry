@@ -2,6 +2,7 @@ import type {
   IAuthenticateGeneric,
   ICredentialTestRequest,
   ICredentialType,
+  Icon,
   INodeProperties,
 } from "n8n-workflow";
 
@@ -9,6 +10,8 @@ export class CasperryApi implements ICredentialType {
   name = "casperryApi";
 
   displayName = "Casperry API";
+
+  icon: Icon = "file:casperry.svg";
 
   documentationUrl = "https://github.com/casperry/n8n-nodes-casperry#readme";
 

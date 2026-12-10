@@ -34,7 +34,7 @@ export class CasperryTrigger implements INodeType {
       "Starts a workflow when something happens in Casperry (HMAC-verified webhook)",
     defaults: { name: "Casperry Trigger" },
     inputs: [],
-    outputs: ['main'],
+    outputs: [NodeConnectionTypes.Main],
     credentials: [{ name: "casperryApi", required: true }],
     webhooks: [
       {
@@ -122,8 +122,14 @@ export class CasperryTrigger implements INodeType {
               "DELETE",
               `/webhooks/${String(staticData.webhookId)}`,
             );
-          } catch {
-            // Already gone on the Casperry side — nothing to roll back.
+          } catch (error) {
+            // Usually already gone on the Casperry side — nothing to
+            // roll back, but surface it instead of hiding it.
+            this.logger.warn(
+              `Casperry Trigger: webhook deregistration failed: ${
+                error instanceof Error ? error.message : String(error)
+              }`,
+            );
           }
           delete staticData.webhookId;
           delete staticData.webhookSecret;

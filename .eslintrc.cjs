@@ -10,7 +10,18 @@ module.exports = {
   parserOptions: { sourceType: "module" },
   plugins: ["n8n-nodes-base"],
   overrides: [
-    { files: ["**/*.node.ts"], rules: configs.nodes.rules },
+    {
+      files: ["**/*.node.ts"],
+      rules: {
+        ...configs.nodes.rules,
+        // n8n's verification scanner (@n8n/scan-community-package, the
+        // @n8n/community-nodes ruleset) REQUIRES NodeConnectionTypes.Main
+        // and rejects the 'main' string literal these two older rules
+        // autofix to. The scanner is authoritative — these are off.
+        "n8n-nodes-base/node-class-description-inputs-wrong-regular-node": "off",
+        "n8n-nodes-base/node-class-description-outputs-wrong": "off",
+      },
+    },
     {
       files: ["**/*.credentials.ts"],
       rules: {
