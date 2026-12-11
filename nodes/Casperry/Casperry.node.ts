@@ -256,6 +256,15 @@ export class Casperry implements INodeType {
             description: "User UUID. Send the word null to unassign.",
           },
           {
+            displayName: "Description",
+            name: "description",
+            type: "string",
+            typeOptions: { rows: 4 },
+            default: "",
+            description:
+              "Plain-text description (max 4000 characters). Send the word null to clear.",
+          },
+          {
             displayName: "Due Date",
             name: "dueDate",
             type: "string",
@@ -515,10 +524,14 @@ export class Casperry implements INodeType {
           if (typeof fields.dueDate === "string" && fields.dueDate !== "") {
             body.dueDate = fields.dueDate === "null" ? null : fields.dueDate;
           }
+          if (typeof fields.description === "string" && fields.description !== "") {
+            body.description =
+              fields.description === "null" ? null : fields.description;
+          }
           if (Object.keys(body).length === 0) {
             throw new NodeOperationError(
               this.getNode(),
-              "Add at least one update field (status, assignee ID or due date).",
+              "Add at least one update field (status, assignee ID, due date or description).",
               { itemIndex: i },
             );
           }
